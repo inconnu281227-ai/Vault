@@ -3,88 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f4ee">
-<title>A Birthday Surprise</title>
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="A private birthday surprise.">
+<title>Private Vault</title>
 <style>
-:root{--bg:#f7f4ee;--ink:#282722;--muted:#77746c;--card:#fffefa;--line:#e8e3d9;--accent:#b99a63;--accent-dark:#8c7041;--shadow:0 22px 70px rgba(45,39,27,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px;overflow-x:hidden}
-button,input{font:inherit}button{cursor:pointer}.shell{width:min(100%,540px);position:relative}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:var(--muted);font-size:12px;letter-spacing:.13em;text-transform:uppercase}.sound{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;width:42px;height:42px;display:grid;place-items:center}.sound svg{width:18px;height:18px}
-.panel{background:var(--card);border:1px solid rgba(120,105,75,.12);border-radius:28px;padding:clamp(26px,6vw,46px);box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
-.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-dark);margin:0 0 14px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,8vw,56px);line-height:1.04;letter-spacing:-.04em;margin:0 0 14px}
-.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 auto 28px;max-width:340px}
-.field{display:flex;gap:9px;max-width:350px;margin:0 auto}.field input{min-width:0;flex:1;border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px 16px;outline:none;text-align:center;letter-spacing:.12em}.field input:focus{border-color:var(--accent)}.primary{border:0;background:var(--ink);color:white;border-radius:13px;padding:0 20px;min-height:49px;transition:transform .2s,background .2s}.primary:hover{transform:translateY(-2px);background:#454238}.message{min-height:22px;color:#9a5148;font-size:12px;margin:14px 0 0}.hidden{display:none!important}
-.gift-icon{width:72px;height:72px;border:1px solid var(--line);border-radius:22px;display:grid;place-items:center;margin:0 auto 22px;color:var(--accent-dark);background:#fbf8f1}.gift-icon svg{width:30px;height:30px}
-.video{width:100%;border-radius:16px;background:#161616;max-height:330px;margin:8px 0 18px}.instructions{font-size:14px;line-height:1.75;color:var(--muted);white-space:pre-wrap;margin:0 auto 18px;max-width:390px}.reveal{padding:14px;border:1px dashed #cfc3aa;border-radius:14px;background:#fbf8f1;overflow-wrap:anywhere;text-align:left;font-size:13px;line-height:1.6;margin:18px 0}.copy{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:13px 18px}.back{margin-top:18px;border:0;background:transparent;color:var(--muted);font-size:12px}
-.footer{margin-top:18px;text-align:center;color:#9b978e;font-size:11px;letter-spacing:.04em}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.piece{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;animation:fall 3.8s linear forwards;opacity:.85}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.1}}
-.burst{animation:appear .9s cubic-bezier(.2,.8,.2,1) both}@keyframes appear{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-@media(max-width:420px){body{padding:14px}.field{flex-direction:column}.primary{min-height:48px}.panel{border-radius:22px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root{color-scheme:light;--bg:#f7f5f0;--paper:#fffefa;--ink:#292821;--muted:#817e75;--line:#e9e5dc;--gold:#a98b59;--soft:#f3eee4;--shadow:0 24px 80px rgba(42,38,28,.08)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#fffdf8 0,transparent 58%),var(--bg)}
+button,input{font:inherit}button{cursor:pointer}.wrap{width:min(100%,540px);position:relative}.bar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 18px;color:var(--muted);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.bar-label{display:flex;align-items:center;gap:9px}.mark{width:7px;height:7px;border-radius:50%;background:var(--gold)}.sound{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink)}.sound svg{width:17px;height:17px}
+.card{position:relative;text-align:center;padding:clamp(28px,7vw,48px);border:1px solid rgba(150,130,90,.16);border-radius:26px;background:rgba(255,254,250,.94);box-shadow:var(--shadow);overflow:hidden;animation:rise .8s cubic-bezier(.2,.75,.25,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.symbol{width:62px;height:62px;margin:0 auto 24px;border-radius:20px;border:1px solid var(--line);background:#fbf9f4;color:var(--gold);display:grid;place-items:center}.symbol svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{margin:0 0 13px;color:var(--gold);font-size:10px;letter-spacing:.22em;text-transform:uppercase}h1{margin:0 0 13px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,9vw,58px);font-weight:400;letter-spacing:-.045em;line-height:1.04}.desc{max-width:350px;margin:0 auto 28px;color:var(--muted);font-size:13px;line-height:1.8}
+.entry{display:flex;gap:9px;max-width:360px;margin:auto}.entry input{min-width:0;flex:1;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 15px;background:white;text-align:center;letter-spacing:.12em;outline:none}.entry input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,139,89,.1)}.primary{height:50px;padding:0 21px;border:0;border-radius:12px;background:var(--ink);color:white;font-size:12px;letter-spacing:.04em;transition:transform .2s,background .2s}.primary:hover{transform:translateY(-1px);background:#48463d}.status{min-height:20px;margin:13px 0 0;color:#9a5b51;font-size:11px}.hint{margin:20px 0 0;color:#aaa69c;font-size:10px;letter-spacing:.04em}
+.hidden{display:none!important}.video{display:block;width:100%;max-height:440px;aspect-ratio:9/16;object-fit:contain;background:#141414;border-radius:14px;margin:20px auto 12px}.video-note{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.6}.result{margin:18px 0 14px;padding:16px;border:1px dashed #d8cbb3;border-radius:13px;background:#fbf8f1;color:var(--ink);font-size:14px;line-height:1.7;overflow-wrap:anywhere;user-select:text}.instructions{margin:0 auto 18px;max-width:370px;color:var(--muted);font-size:13px;line-height:1.8}.secondary{min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);font-size:12px}.download{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ink);color:white;text-decoration:none;font-size:12px}.back{display:block;margin:22px auto 0;padding:8px;border:0;background:transparent;color:var(--muted);font-size:11px}.footer{text-align:center;margin:17px 0 0;color:#aaa69c;font-size:10px;letter-spacing:.08em}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}.confetti i{position:absolute;top:-14px;width:6px;height:10px;border-radius:2px;animation:drop 3.6s linear forwards;opacity:.85}@keyframes drop{to{transform:translate(var(--x),110vh) rotate(680deg);opacity:.08}}.glow{position:absolute;width:210px;height:210px;left:50%;top:-155px;transform:translateX(-50%);background:rgba(215,193,151,.2);filter:blur(50px);pointer-events:none}
+@media(max-width:430px){body{padding:14px}.entry{flex-direction:column}.primary{width:100%}.card{border-radius:22px}.video{max-height:60vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="confetti" id="confetti"></div>
-<main class="shell">
-  <div class="topline"><span>A little something special</span><button class="sound" id="soundToggle" aria-label="Turn sound on" title="Sound">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-  </button></div>
-  <section class="panel burst" id="home">
-    <div class="gift-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14"/><path d="M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5C10 6 12 7 12 7Zm0 0h4.5A2.5 2.5 0 1 0 14 4.5C14 6 12 7 12 7Z"/></svg></div>
-    <p class="kicker">Today is all about you</p>
-    <h1>Happy Birthday</h1>
-    <p class="sub">A little celebration, a little magic, and something waiting just for you.</p>
-    <div class="field"><input id="entryCode" type="password" autocomplete="off" placeholder="Enter the secret code" aria-label="Secret code"><button class="primary" id="enterBtn">Enter</button></div>
-    <p class="message" id="homeMessage" aria-live="polite"></p>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="bar">
+    <span class="bar-label"><i class="mark"></i> PRIVATE VAULT</span>
+    <button class="sound" id="sound" type="button" aria-label="Enable sound" title="Sound">
+      <svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+    </button>
+  </header>
+
+  <section class="card" id="entryCard">
+    <div class="glow"></div>
+    <div class="symbol" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2.5 7h19v3h-19zM12 7v13"/><path d="M12 7H8.5a2 2 0 1 1 2-2c0 1.1 1.5 2 1.5 2Zm0 0h3.5a2 2 0 1 0-2-2c0 1.1-1.5 2-1.5 2Z"/></svg>
+    </div>
+    <p class="eyebrow" id="eyebrow">A day worth celebrating</p>
+    <h1 id="heading">Happy Birthday</h1>
+    <p class="desc" id="description">A little something, made just for this moment.</p>
+    <div class="entry">
+      <input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="Enter access code" aria-label="Access code">
+      <button class="primary" id="submit" type="button">Continue</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="hint">A private little corner of the internet</p>
   </section>
-  <section class="panel hidden" id="giftPanel">
-    <div class="gift-icon" id="giftIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16v12H4zM2 5h20v3H2zM12 5v15M12 5C8 5 7 2 9 2c2 0 3 3 3 3Zm0 0c4 0 5-3 3-3-2 0-3 3-3 3Z"/></svg></div>
-    <p class="kicker" id="giftKicker">A surprise for you</p>
-    <h1 id="giftTitle">A little surprise</h1>
-    <p class="sub" id="giftIntro"></p>
-    <div id="videoArea" class="hidden">
-      <video class="video" id="giftVideo" controls playsinline preload="metadata"></video>
-      <p class="instructions">Your surprise will appear when the video has finished.</p>
+
+  <section class="card hidden" id="giftCard">
+    <div class="symbol" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2.5 7h19v3h-19zM12 7v13"/><path d="M12 7H8.5a2 2 0 1 1 2-2c0 1.1 1.5 2 1.5 2Zm0 0h3.5a2 2 0 1 0-2-2c0 1.1-1.5 2-1.5 2Z"/></svg>
     </div>
-    <div id="revealArea" class="hidden">
-      <div class="reveal" id="revealText"></div>
-      <p class="instructions" id="revealInstructions"></p>
-      <button class="copy" id="copyBtn">Copy</button>
-      <p class="message" id="copyMessage" aria-live="polite"></p>
+    <p class="eyebrow" id="giftEyebrow">Just for you</p>
+    <h1 id="giftHeading">A little surprise</h1>
+    <p class="desc" id="giftDescription"></p>
+
+    <div id="videoSection" class="hidden">
+      <video id="video" class="video" controls playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture></video>
+      <p class="video-note">Watch until the end to reveal what comes next.</p>
     </div>
-    <div id="downloadArea" class="hidden">
+
+    <div id="apkSection" class="hidden">
       <p class="instructions">Your surprise is ready.</p>
-      <a class="primary" id="downloadBtn" href="assets/gift.apk" download style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px">Get your gift</a>
+      <a class="download" href="assets/gift-one.apk" download="gift.apk">Download gift</a>
     </div>
-    <button class="back" id="backBtn">Back to the beginning</button>
+
+    <div id="urlSection" class="hidden">
+      <div class="result" id="urlText">https://inconnu281227-ai.github.io/Zoodle</div>
+      <p class="instructions">Copy the link, open your browser, paste it into the address bar, and visit the page.</p>
+      <button class="secondary" id="copyUrl" type="button">Copy URL</button>
+      <p class="status" id="urlStatus" aria-live="polite"></p>
+    </div>
+
+    <div id="sentenceSection" class="hidden">
+      <div class="result" id="sentenceText">the life beneath her smile</div>
+      <p class="instructions">Copy the sentence, open Amazon.com, tap the search bar, paste the sentence, and search.</p>
+      <button class="secondary" id="copySentence" type="button">Copy sentence</button>
+      <p class="status" id="sentenceStatus" aria-live="polite"></p>
+    </div>
+
+    <button class="back" id="back" type="button">Return to access screen</button>
   </section>
-  <div class="footer">Made with love · Enjoy your day</div>
+  <footer class="footer">A moment made with care</footer>
 </main>
+
 <script>
-/* Replace the placeholder asset files and gift text below before publishing. */
-const CONFIG = {
-  entryCode: "0h9b5d1",
-  gifts: {
-    "g1ft $": { type:"video-apk", title:"A surprise, just for you", intro:"First, there's something I want you to watch.", video:"assets/gift1.mp4", apk:"assets/gift.apk" },
-    "gif ll": { type:"video-url", title:"Something special", intro:"Watch this little surprise to discover what comes next.", video:"assets/gift2.mp4", url:"PASTE_YOUR_URL_HERE", instructions:"PASTE_YOUR_INSTRUCTIONS_HERE" },
-    "gif€": { type:"sentence", title:"One more little surprise", intro:"Here's something to make your day even better.", sentence:"PASTE_YOUR_AMAZON_SENTENCE_HERE", instructions:"PASTE_YOUR_AMAZON_INSTRUCTIONS_HERE" }
-  }
+"use strict";
+const ACCESS_CODE = "0h9b5d1";
+const GIFT_CODES = Object.freeze({
+  "g1ft $": "gift1",
+  "gif ll": "gift2",
+  "gif€": "gift3"
+});
+const ASSETS = {
+  gift1Video: "assets/gift-one-video.mp4",
+  gift2Video: "assets/gift-two-video.mp4",
+  apk: "assets/gift-one.apk"
 };
 const $ = id => document.getElementById(id);
-let soundOn=false, audioCtx=null, activeGift=null, unlocked=false;
-function tone(freq=660,duration=.12){if(!soundOn)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.055,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
-function celebrate(){const host=$("confetti");host.innerHTML="";const colors=["#c6a66b","#e7c8c4","#a9b9a5","#d7c8e8","#e8dfc8"];for(let i=0;i<75;i++){const p=document.createElement("i");p.className="piece";p.style.left=Math.random()*100+"%";p.style.background=colors[i%colors.length];p.style.setProperty("--drift",(Math.random()*180-90)+"px");p.style.animationDelay=(Math.random()*.9)+"s";host.appendChild(p)}setTimeout(()=>host.innerHTML="",5000);[523,659,784,1046].forEach((n,i)=>setTimeout(()=>tone(n,.2),i*130))}
-function showGift(g){activeGift=g;unlocked=false;$("home").classList.add("hidden");$("giftPanel").classList.remove("hidden");$("giftPanel").classList.add("burst");$("giftTitle").textContent=g.title;$("giftIntro").textContent=g.intro;$("videoArea").classList.add("hidden");$("revealArea").classList.add("hidden");$("downloadArea").classList.add("hidden");$("giftVideo").pause();$("giftVideo").removeAttribute("src");$("giftVideo").load();$("copyMessage").textContent="";
- if(g.type.startsWith("video")){$("videoArea").classList.remove("hidden");$("giftVideo").src=g.video;$("giftVideo").load();$("giftVideo").onended=()=>{unlocked=true;tone(880,.25);if(g.type==="video-apk"){$("downloadBtn").href=g.apk;$("downloadArea").classList.remove("hidden")}else reveal(g.url,g.instructions)}}else reveal(g.sentence,g.instructions);
+let accessGranted = false;
+let activeGift = null;
+let soundEnabled = false;
+let audioContext = null;
+
+function playTone(frequency = 660, duration = .13) {
+  if (!soundEnabled) return;
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.035, audioContext.currentTime + .025);
+    gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + duration);
+    oscillator.connect(gain); gain.connect(audioContext.destination);
+    oscillator.start(); oscillator.stop(audioContext.currentTime + duration);
+  } catch (_) {}
 }
-function reveal(text,instructions){unlocked=true;$("revealText").textContent=text;$("revealInstructions").textContent=instructions;$("revealArea").classList.remove("hidden");tone(880,.25)}
-function enter(){const val=$("entryCode").value;if(val!==CONFIG.entryCode){$("homeMessage").textContent="That code doesn't seem right. Try again.";tone(220,.15);return} $("homeMessage").textContent="";celebrate();tone(660,.2);$("entryCode").value="";$("entryCode").placeholder="Now enter your gift code";$("entryCode").type="password";$("enterBtn").textContent="Unlock";$("enterBtn").onclick=()=>unlockGift();$("homeMessage").textContent="You're in. Enter your surprise code."; }
-function unlockGift(){const code=$("entryCode").value;const gift=CONFIG.gifts[code];if(!gift){$("homeMessage").textContent="Not quite. Try your gift code again.";tone(220,.15);return} $("homeMessage").textContent="";$("entryCode").value="";showGift(gift);tone(740,.16)}
-$("enterBtn").addEventListener("click",enter);$("entryCode").addEventListener("keydown",e=>{if(e.key==="Enter")($("enterBtn").textContent==="Unlock"?unlockGift():enter())});
-$("backBtn").addEventListener("click",()=>{$("giftVideo").pause();$("giftPanel").classList.add("hidden");$("home").classList.remove("hidden");$("homeMessage").textContent="Enter a gift code whenever you're ready."; $("entryCode").placeholder="Enter the secret code";$("enterBtn").textContent="Enter";$("enterBtn").onclick=null;tone(523,.12)});
-$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("revealText").textContent);$("copyMessage").textContent="Copied.";tone(784,.12)}catch(e){$("copyMessage").textContent="Select and copy the text above."}});
-$("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").style.background=soundOn?"#eee8dc":"transparent";$("soundToggle").setAttribute("aria-label",soundOn?"Turn sound off":"Turn sound on");if(soundOn){tone(660,.12);tone(880,.16)}});
-window.addEventListener("load",()=>{celebrate()});
+function birthdayAnimation() {
+  const host = $("confetti");
+  host.replaceChildren();
+  const colors = ["#b99b68", "#e7d8bd", "#d7c6c1", "#aebca9", "#d8d0e1"];
+  for (let i = 0; i < 64; i++) {
+    const bit = document.createElement("i");
+    bit.style.left = `${Math.random() * 100}%`;
+    bit.style.background = colors[i % colors.length];
+    bit.style.setProperty("--x", `${Math.random() * 150 - 75}px`);
+    bit.style.animationDelay = `${Math.random() * .8}s`;
+    host.append(bit);
+  }
+  window.setTimeout(() => host.replaceChildren(), 4700);
+}
+function showGift(gift) {
+  activeGift = gift;
+  $("entryCard").classList.add("hidden");
+  $("giftCard").classList.remove("hidden");
+  $("giftCard").style.animation = "none";
+  void $("giftCard").offsetWidth;
+  $("giftCard").style.animation = "";
+  ["videoSection", "apkSection", "urlSection", "sentenceSection"].forEach(id => $(id).classList.add("hidden"));
+  const video = $("video");
+  video.pause(); video.removeAttribute("src"); video.load(); video.onended = null;
+  $("giftEyebrow").textContent = "Just for you";
+  if (gift === "gift1") {
+    $("giftHeading").textContent = "A little surprise";
+    $("giftDescription").textContent = "There's something waiting for you. Watch this first.";
+    $("videoSection").classList.remove("hidden");
+    video.src = ASSETS.gift1Video;
+    video.load();
+    video.onended = () => { $("apkSection").classList.remove("hidden"); playTone(880, .22); };
+  } else if (gift === "gift2") {
+    $("giftHeading").textContent = "Something special";
+    $("giftDescription").textContent = "Take a moment to watch.";
+    $("videoSection").classList.remove("hidden");
+    video.src = ASSETS.gift2Video;
+    video.load();
+    video.onended = () => { $("urlSection").classList.remove("hidden"); playTone(880, .22); };
+  } else {
+    $("giftHeading").textContent = "A little something";
+    $("giftDescription").textContent = "Keep this sentence close.";
+    $("sentenceSection").classList.remove("hidden");
+  }
+  playTone(740, .15);
+}
+function submitCode() {
+  const value = $("code").value;
+  if (!accessGranted) {
+    if (value !== ACCESS_CODE) {
+      $("status").textContent = "That access code isn't correct. Try again.";
+      playTone(230, .14); return;
+    }
+    accessGranted = true;
+    birthdayAnimation();
+    $("entryCard").style.animation = "none";
+    void $("entryCard").offsetWidth;
+    $("entryCard").style.animation = "";
+    $("code").value = "";
+    $("code").placeholder = "Enter your secret code";
+    $("code").setAttribute("aria-label", "Secret gift code");
+    $("heading").textContent = "You're in";
+    $("eyebrow").textContent = "A private surprise";
+    $("description").textContent = "Enter your secret code to continue.";
+    $("status").textContent = "";
+    $("submit").textContent = "Unlock";
+    playTone(660, .15);
+    return;
+  }
+  const gift = GIFT_CODES[value];
+  if (!gift) {
+    $("status").textContent = "That code doesn't match. Try again.";
+    playTone(230, .14); return;
+  }
+  $("status").textContent = "";
+  $("code").value = "";
+  showGift(gift);
+}
+$("submit").addEventListener("click", submitCode);
+$("code").addEventListener("keydown", event => { if (event.key === "Enter") submitCode(); });
+$("back").addEventListener("click", () => {
+  $("video").pause();
+  $("giftCard").classList.add("hidden");
+  $("entryCard").classList.remove("hidden");
+  $("status").textContent = "Enter another secret code whenever you're ready.";
+  $("code").value = "";
+  $("code").focus();
+  playTone(520, .12);
+});
+async function copyText(value, statusId) {
+  try {
+    await navigator.clipboard.writeText(value);
+    $(statusId).textContent = "Copied to clipboard.";
+    playTone(790, .12);
+  } catch (_) {
+    const field = document.createElement("textarea");
+    field.value = value; field.style.position = "fixed"; field.style.opacity = "0";
+    document.body.append(field); field.select();
+    const ok = document.execCommand("copy"); field.remove();
+    $(statusId).textContent = ok ? "Copied to clipboard." : "Please select and copy the text above.";
+    if (ok) playTone(790, .12);
+  }
+}
+$("copyUrl").addEventListener("click", () => copyText("https://inconnu281227-ai.github.io/Zoodle", "urlStatus"));
+$("copySentence").addEventListener("click", () => copyText("the life beneath her smile", "sentenceStatus"));
+$("sound").addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  $("sound").style.background = soundEnabled ? "var(--soft)" : "transparent";
+  $("sound").setAttribute("aria-label", soundEnabled ? "Turn sound off" : "Enable sound");
+  if (soundEnabled) { playTone(660, .12); window.setTimeout(() => playTone(880, .16), 130); }
+});
+$("video").addEventListener("contextmenu", event => event.preventDefault());
+window.addEventListener("load", birthdayAnimation, { once: true });
 </script>
 </body>
 </html>

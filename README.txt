@@ -1,26 +1,31 @@
-BIRTHDAY GIFT VAULT — QUICK SETUP
+PRIVATE VAULT — GITHUB PAGES SETUP
 
-1. Keep index.html at the top level of your website.
-2. Put these files inside the assets folder:
-   - gift1.mp4  (video for gift code 1)
-   - gift2.mp4  (video for gift code 2)
-   - gift.apk   (APK revealed after gift 1 video)
-3. Open index.html and find the CONFIG object near the bottom.
-   Replace:
-   - PASTE_YOUR_URL_HERE
-   - PASTE_YOUR_INSTRUCTIONS_HERE
-   - PASTE_YOUR_AMAZON_SENTENCE_HERE
-   - PASTE_YOUR_AMAZON_INSTRUCTIONS_HERE
-4. Upload the folder contents to GitHub Pages or another static host.
+IMPORTANT: Upload the CONTENTS of this ZIP directly into the ROOT of your GitHub repository. Do not upload the enclosing folder.
 
-CODES (already configured in index.html):
-Website entry: ************
-Gift 1: *******************
-Gift 2: *******************
-Gift 3: *******************
+Your repository root must look exactly like this:
 
-NOTES
-- The first opening shows a birthday animation. Sound is opt-in through the speaker control because browsers block autoplay audio.
-- Videos must be MP4 for broad browser support.
-- This is a front-end surprise gate, not secure authentication: someone with access to the page source can inspect codes and asset paths.
-- For safety, only distribute an APK you trust and have scanned. Browsers may show a download warning.
+index.html
+README.txt
+assets/
+  gift-one-video.mp4
+  gift-one.apk
+  gift-two-video.mp4
+
+HOW TO UPDATE YOUR EXISTING REPOSITORY
+1. Open https://github.com/inconnu281227-ai/Vault
+2. Choose Add file → Upload files.
+3. Upload index.html, README.txt, and the entire assets folder (with all three files inside it).
+4. If GitHub asks, replace the existing index.html and README.txt. Ensure assets is created at the repository root.
+5. Commit the changes. Wait a minute, then refresh https://inconnu281227-ai.github.io/Vault/
+
+This corrected build includes the configured gift text and links, the correct video/APK filenames, and the birthday animation when the website access code is accepted. The video controls do not show a download button, though no browser-based website can prevent all forms of saving or recording.
+
+Sound is opt-in using the speaker icon because browsers block autoplay audio.
+
+ACCESS CODES
+Website entry: 0h9b5d1
+Gift 1: g1ft $
+Gift 2: gif ll
+Gift 3: gif€
+
+NOTE: These codes are a front-end surprise gate, not secure authentication. Anyone who can inspect the page source can discover the codes and asset paths. Only distribute an APK you trust and have scanned.
