@@ -14,10 +14,10 @@ BIRTHDAY GIFT VAULT — QUICK SETUP
 4. Upload the folder contents to GitHub Pages or another static host.
 
 CODES (already configured in index.html):
-Website entry: 0h9b5d1
-Gift 1: g1ft $
-Gift 2: gif ll
-Gift 3: gif€
+Website entry: ************
+Gift 1: *******************
+Gift 2: *******************
+Gift 3: *******************
 
 NOTES
 - The first opening shows a birthday animation. Sound is opt-in through the speaker control because browsers block autoplay audio.
