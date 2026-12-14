@@ -23,9 +23,9 @@ This corrected build includes the configured gift text and links, the correct vi
 Sound is opt-in using the speaker icon because browsers block autoplay audio.
 
 ACCESS CODES
-Website entry: xxxxxxx
-Gift 1: xxxxxxxxxxxxxx
-Gift 2: xxxxxxxxxxxxxx
-Gift 3: xxxxxxxxxxxxxx
+Website entry: 0h9b5d1
+Gift 1: g1ft $
+Gift 2: gif ll
+Gift 3: gif€
 
 NOTE: These codes are a front-end surprise gate, not secure authentication. Anyone who can inspect the page source can discover the codes and asset paths. Only distribute an APK you trust and have scanned.
